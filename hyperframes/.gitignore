@@ -1,0 +1,6 @@
+node_modules/
+projects/
+__pycache__/
+# rebuilt by examples/make_*.py
+examples/lineup_scenes.json
+examples/disguise_scenes.json

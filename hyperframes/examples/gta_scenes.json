@@ -1,0 +1,17 @@
+﻿{
+  "bgm_volume": 0.12,
+  "scenes": [
+    {"at": 0.0,  "kind": "test", "label": "READ THIS OUT LOUD", "lines": ["GTA VI IS", "OUT ON THE", "THE 19TH"]},
+    {"at": 2.6,  "kind": "test", "label": "AGAIN. SLOWER.", "lines": ["GTA VI IS", "OUT ON THE", "THE 19TH"], "sfx": "pop"},
+    {"at": 4.55, "kind": "highlight", "label": "TWO \"THE\"s", "lines": ["GTA VI IS", "OUT ON THE", "THE 19TH"], "mark": [[1, 2], [2, 0]]},
+    {"at": 5.9,  "kind": "stat", "value": "1", "caption": "MOST SEE ONE"},
+    {"at": 7.55, "kind": "punch", "text": "GUESSED", "sub": "YOUR BRAIN SKIPPED WHAT IT EXPECTED"},
+    {"at": 10.7, "kind": "follow", "text": "ONE TEST LIKE THIS EVERY WEEK"},
+    {"at": 13.4, "kind": "counter", "from": 1900, "to": 1987, "caption": "NANCY KANWISHER"},
+    {"at": 19.0, "kind": "punch", "text": "THE THE", "sub": "YOU SEE: THE"},
+    {"at": 21.25,"kind": "title", "text": "REPETITION BLINDNESS"},
+    {"at": 23.2, "kind": "counter", "from": 0, "to": 13, "caption": "YEARS WAITING FOR GTA VI"},
+    {"at": 27.6, "kind": "cta", "text": "SEND THIS", "sub": "TO THE FRIEND PLAYING IT TONIGHT"}
+  ]
+}
+
