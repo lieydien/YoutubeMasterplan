@@ -38,5 +38,7 @@ Worked examples (each writes its scene JSON next to itself):
 - `examples/make_lineup.py` - "Spot the Suspect in 3 Seconds" (eyewitness lineup)
 - `examples/make_disguise.py` - "Spot the Suspect in Disguise" (also overrides the layout:
   `.inner` top 230/height 880, captions at 1140, so frame 0 fills the screen)
+- `examples/make_liar.py` - "One of Them Is Lying" (whodunit: four alibis and a visible clue on
+  screen from frame 0, countdown beside the title; uses `character(..., stain=colour)`)
 
 Renders use `--low-memory-mode --workers 1`; close Edge tabs first if free RAM is under ~1 GB.

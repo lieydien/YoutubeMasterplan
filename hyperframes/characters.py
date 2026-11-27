@@ -16,7 +16,7 @@ SKIN = {"tan": ("#d9a074", "#b97f56"), "light": ("#f0c4a0", "#d49f7a"),
 def character(cid: str, *, skin="tan", hair="slick", hair_color="#2a1c16", brows="flat",
               beard="stubble", mustache=False, scar=False, earring=False, chain=False,
               shades=False, jacket="#d23a3a", shirt="#f4f1ea", jaw=1.0, eye_gap=0,
-              width=300, grey=False, scar_dy=0) -> str:
+              width=300, grey=False, scar_dy=0, stain=None) -> str:
     s, sd = SKIN[skin]
     jl, jr = 200 - 85 * jaw, 200 + 85 * jaw
     ex1, ex2 = 165 - eye_gap, 235 + eye_gap
@@ -26,6 +26,10 @@ def character(cid: str, *, skin="tan", hair="slick", hair_color="#2a1c16", brows
     p.append('<path d="M30 480 C40 385 115 352 200 352 L200 480 Z" fill="#000" opacity=".12"/>')
     p.append(f'<path d="M158 354 L200 440 L242 354 Z" fill="{shirt}" stroke="{OUT}" stroke-width="5"/>')
     p.append(f'<path d="M150 356 L196 470 M250 356 L204 470" stroke="{OUT}" stroke-width="5" fill="none"/>')
+    if stain:  # a food stain on the shirt, the clue in a whodunit
+        p.append(f'<g transform="translate(200 404) scale(1.6) translate(-200 -404)"><path d="M188 398 C180 388 194 380 202 388 C212 378 224 392 214 402 C222 412 206 424 198 414 '
+                 f'C186 424 176 408 188 398 Z" fill="{stain}" opacity=".9"/><circle cx="222" cy="420" r="5" fill="{stain}"/>'
+                 f'<circle cx="180" cy="418" r="4" fill="{stain}"/></g>')
     p.append(f'<path d="M168 290 L168 362 Q200 380 232 362 L232 290 Z" fill="{sd}" stroke="{OUT}" stroke-width="5"/>')
     if chain:
         p.append(f'<path d="M168 362 Q200 404 232 362" stroke="#f5c542" stroke-width="7" fill="none"/>')
