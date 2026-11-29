@@ -68,13 +68,7 @@ CSS = """
 """
 
 
-def blink(cid, offs):
-    return [[o, f'tl.to("#{cid}-eyes",{{scaleY:.1,transformOrigin:"50% 50%",duration:.06,yoyo:true,repeat:1}},@);'] for o in offs]
-
-
-def bob(cid, off, dur, amp=8):
-    reps = max(1, int(dur / 1.1))
-    return [[off, f'tl.to("#{cid}",{{y:-{amp},duration:1.1,yoyo:true,repeat:{reps},ease:"sine.inOut"}},@);']]
+from anim import blink, bob  # noqa: E402,F401  (re-exported for make_disguise / make_liar)
 
 
 def lineup_grid(pre, extra=""):

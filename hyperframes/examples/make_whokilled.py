@@ -16,7 +16,7 @@ HF = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HF))
 sys.path.insert(0, str(HF / "examples"))
 from characters import character  # noqa: E402
-from make_lineup import blink, bob  # noqa: E402
+from anim import blink, loop_bob  # noqa: E402
 
 TASK_ID = "11111111-5770-4000-8000-000000000011"
 TASK = HF.parent / "storage" / "tasks" / TASK_ID
@@ -100,9 +100,10 @@ def word_time(srt_path: Path, word: str, nth: int = 1) -> float:
     raise KeyError(f"{word!r} #{nth} not in {srt_path}")
 
 
-def audio_len() -> float:
+def audio_len(srt: Path) -> float:
+    """Length (s) of the narration audio.mp3 that sits next to `srt`."""
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                          str(TASK / "audio.mp3")], capture_output=True, text=True, check=True)
+                          str(Path(srt).parent / "audio.mp3")], capture_output=True, text=True, check=True)
     return float(out.stdout.strip())
 
 
@@ -131,6 +132,7 @@ def plan_html() -> str:
 def build(srt: Path, out: Path) -> Path:
     T = lambda w, n=1: word_time(srt, w, n)  # noqa: E731
     ticks = tick_times(srt)
+    end = audio_len(srt) + 0.5  # mpt_hf: total = audio + 0.5
     rows = "".join(f'<div class="ali" id="a{L}"><b style="background:{col}">{L}</b>{role}: '
                    f'&ldquo;{alibi}&rdquo;</div>' for L, role, _room, col, _, alibi in SUS)
     clock = '<div id="clock">' + "".join(
@@ -184,7 +186,7 @@ def build(srt: Path, out: Path) -> Path:
         add(t, 'tl.fromTo("#clock",{scale:1.35},{scale:1,duration:.22,ease:"back.out(3)",immediateRender:false},@);')
         prev = i
     for L, *_ in SUS:
-        js.extend(bob(f"bu{L}", 0.2 + 0.3 * "ABCD".index(L), audio_len() - 1, amp=5))
+        js.extend(loop_bob(f"bu{L}", 0.2 + 0.3 * "ABCD".index(L), end - 0.1, amp=5))
 
     spec = {"bgm_volume": 0.12, "theme": THEME, "css": CSS,
             "scenes": [{"at": 0.0, "kind": "custom", "sfx": "none", "hold_end": True, "js": js, "html": html}]}

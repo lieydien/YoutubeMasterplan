@@ -271,9 +271,14 @@ def build(task: Path, scenes_file: Path, out: Path, bgm: Path | None) -> Path:
 
     # background motion (finite yoyo tweens, deterministic)
     reps = int(total / 4) + 1
-    js.insert(0, f'tl.fromTo("#b1",{{x:-120,y:-80}},{{x:160,y:120,duration:4,yoyo:true,repeat:{reps},ease:"sine.inOut"}},0);')
-    js.insert(1, f'tl.fromTo("#b2",{{x:140,y:100}},{{x:-160,y:-140,duration:5,yoyo:true,repeat:{reps},ease:"sine.inOut"}},0);')
-    js.insert(2, f'tl.fromTo("#b3",{{x:0,y:160,scale:.9}},{{x:-60,y:-160,scale:1.2,duration:6,yoyo:true,repeat:{reps},ease:"sine.inOut"}},0);')
+    blob = {"b1": 4, "b2": 5, "b3": 6}
+    if any(s.get("hold_end") for s in sc):
+        # looping Short: an even number of half-cycles that ends exactly at `total`, back where frame 0 starts
+        blob = {k: total / max(2, round(total / d / 2) * 2) for k, d in blob.items()}
+    rep = {k: (round(total / d) - 1 if any(s.get("hold_end") for s in sc) else reps) for k, d in blob.items()}
+    js.insert(0, f'tl.fromTo("#b1",{{x:-120,y:-80}},{{x:160,y:120,duration:{blob["b1"]:.4g},yoyo:true,repeat:{rep["b1"]},ease:"sine.inOut"}},0);')
+    js.insert(1, f'tl.fromTo("#b2",{{x:140,y:100}},{{x:-160,y:-140,duration:{blob["b2"]:.4g},yoyo:true,repeat:{rep["b2"]},ease:"sine.inOut"}},0);')
+    js.insert(2, f'tl.fromTo("#b3",{{x:0,y:160,scale:.9}},{{x:-60,y:-160,scale:1.2,duration:{blob["b3"]:.4g},yoyo:true,repeat:{rep["b3"]},ease:"sine.inOut"}},0);')
     js.insert(3, f'tl.fromTo("#bar",{{scaleX:0}},{{scaleX:1,duration:{audio_len:.3f},ease:"none"}},0);')
 
     bgm_tag = (f'<audio id="bgm" src="assets/bgm.mp3" data-start="0" data-duration="{total}" '
