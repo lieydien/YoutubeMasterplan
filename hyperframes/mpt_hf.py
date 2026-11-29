@@ -201,7 +201,8 @@ def scene_html(i: int, s: dict, start: float, dur: float) -> tuple[str, list[str
 
     # every scene: camera punch-in + exit
     js.append(f'tl.fromTo("#cam",{{scale:1.08}},{{scale:1,duration:.45,ease:"power3.out",immediateRender:false}},{at});')
-    js.append(f'tl.to("#{sid} .inner",{{opacity:0,scale:.92,duration:.16,ease:"power2.in"}},{out_at});')
+    if not s.get("hold_end"):  # hold_end: stay on screen to the last frame (loops back into frame 0)
+        js.append(f'tl.to("#{sid} .inner",{{opacity:0,scale:.92,duration:.16,ease:"power2.in"}},{out_at});')
     if start < 0.05:
         # Frame 0 is the thumbnail and the hook: the opening scene is already fully on screen,
         # so drop its entrance tweens (anything starting in the first half second).

@@ -40,5 +40,8 @@ Worked examples (each writes its scene JSON next to itself):
   `.inner` top 230/height 880, captions at 1140, so frame 0 fills the screen)
 - `examples/make_liar.py` - "One of Them Is Lying" (whodunit: four alibis and a visible clue on
   screen from frame 0, countdown beside the title; uses `character(..., stain=colour)`)
+- `examples/make_whokilled.py` - "Who Killed the Chef?" (no-reveal whodunit on a blueprint floor plan; one
+  scene with `"hold_end": true`, which skips the exit fade so the last frame loops into frame 0; times read
+  from `subtitle.srt` by word). Tests: `..\.venv\Scripts\python.exe -m pytest tests -q`
 
 Renders use `--low-memory-mode --workers 1`; close Edge tabs first if free RAM is under ~1 GB.
