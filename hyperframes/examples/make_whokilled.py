@@ -7,8 +7,6 @@ Timings come from the narration's subtitle.srt by word, so they follow the TTS.
 """
 
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -17,6 +15,7 @@ sys.path.insert(0, str(HF))
 sys.path.insert(0, str(HF / "examples"))
 from characters import character  # noqa: E402
 from anim import blink, loop_bob  # noqa: E402
+from timing import audio_len, word_time  # noqa: E402,F401
 
 TASK_ID = "11111111-5770-4000-8000-000000000011"
 TASK = HF.parent / "storage" / "tasks" / TASK_ID
@@ -82,29 +81,6 @@ CSS = """
 CHALK = ('<svg id="chalk" width="128" height="150" viewBox="0 0 90 100"><g fill="none" stroke="#ff5a5a" stroke-width="3.2" '
          'stroke-dasharray="5 3" stroke-linecap="round"><circle cx="45" cy="14" r="11"/>'
          '<path d="M45 25 L45 62 M45 34 L18 48 M45 34 L74 26 M45 62 L28 94 M45 62 L66 92"/></g></svg>')
-
-
-def word_time(srt_path: Path, word: str, nth: int = 1) -> float:
-    """Start time (s) of the nth subtitle entry whose word, lower-cased without punctuation, equals `word`."""
-    seen = 0
-    for block in re.split(r"\n\s*\n", Path(srt_path).read_text(encoding="utf-8").strip()):
-        lines = [l.strip() for l in block.splitlines() if l.strip()]
-        if len(lines) < 3 or "-->" not in lines[1]:
-            continue
-        if re.sub(r"[^a-z0-9']", "", " ".join(lines[2:]).lower()) == word:
-            seen += 1
-            if seen == nth:
-                h, m, rest = lines[1].split("-->")[0].strip().split(":")
-                s, ms = rest.split(",")
-                return int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000
-    raise KeyError(f"{word!r} #{nth} not in {srt_path}")
-
-
-def audio_len(srt: Path) -> float:
-    """Length (s) of the narration audio.mp3 that sits next to `srt`."""
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                          str(Path(srt).parent / "audio.mp3")], capture_output=True, text=True, check=True)
-    return float(out.stdout.strip())
 
 
 def tick_times(srt: Path) -> list[float]:

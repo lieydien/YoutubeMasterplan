@@ -43,5 +43,8 @@ Worked examples (each writes its scene JSON next to itself):
 - `examples/make_whokilled.py` - "Who Killed the Chef?" (no-reveal whodunit on a blueprint floor plan; one
   scene with `"hold_end": true`, which skips the exit fade so the last frame loops into frame 0; times read
   from `subtitle.srt` by word). Tests: `..\.venv\Scripts\python.exe -m pytest tests -q`
+- `examples/make_millionaire.py` - "Who Killed the Millionaire?" (same no-reveal loop, but one big thing at a time:
+  four big faces at frame 0, then a full-screen card per suspect, then back to frame 0). Helpers: `anim.py`
+  (blink, bob, loop-safe `loop_bob`) and `timing.py` (`word_time`, `audio_len`).
 
 Renders use `--low-memory-mode --workers 1`; close Edge tabs first if free RAM is under ~1 GB.
