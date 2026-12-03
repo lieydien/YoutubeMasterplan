@@ -8,6 +8,7 @@ back to frame 0 so the Short loops. The answer is never shown.
 """
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -41,7 +42,6 @@ SUS = [
 THEME = {"bg1": "#07142e", "bg2": "#0c2350", "blob1": "#1f4fa8", "blob2": "#5fb8ff", "blob3": "#0a2f6e",
          "accent": "#ff5a5a", "accent2": "#7ab8ff", "accent3": GOLD, "box": "#061633"}
 
-FALL = 1920  # snow tile height: each flake group is drawn twice, FALL apart, and slides down by FALL
 
 CSS = """
 .inner { left:0; right:0; top:0; height:1920px; display:block; text-align:left; }
@@ -76,15 +76,10 @@ CSS = """
 """ % {"g": GOLD}
 
 
-def _flakes(seed: int, n: int, r: float) -> str:
-    """n flakes in one 1080 x FALL tile, drawn twice (y and y - FALL) so sliding the group by FALL loops."""
-    out = []
-    for i in range(n):
-        x = (seed * 97 + i * 211) % 1080
-        y = (seed * 53 + i * 389) % FALL
-        for dy in (0, -FALL):
-            out.append(f'<circle cx="{x}" cy="{y + dy}" r="{r}"/>')
-    return "".join(out)
+def _stars(k: int, n: int) -> str:
+    """n stars (group k) scattered over the night sky above the hills."""
+    return "".join(f'<circle cx="{(k * 131 + i * 223) % 1060 + 10}" cy="{(k * 71 + i * 157) % 430 + 30}" r="{3 + (i + k) % 3}"/>'
+                   for i in range(n))
 
 
 def scene_svg() -> str:
@@ -115,6 +110,9 @@ def scene_svg() -> str:
          '<circle cx="366" cy="922" r="6" fill="#ffd23f"/>',
          '<path d="M70 1000 Q260 975 460 1000" stroke="#c8d8f0" stroke-width="14" fill="none"/>',
          ]
+    # his own ski tracks, down the slope from the right to where he fell (not boot prints)
+    p.append('<g id="skis">' + "".join(f'<path d="M{1060 + dx} 740 C{1040 + dx} 870 {1010 + dx} 990 {975 + dx} 1080" fill="none" '
+                                       f'stroke="#7a95c4" stroke-width="8" stroke-linecap="round"/>' for dx in (0, 22)) + '</g>')
     # ONE trail of boot prints: door -> body and back (two lines of prints, side by side)
     go = "M325 1000 C380 1060 520 1040 600 1050 S700 1090 735 1100"
     back = "M760 1080 C700 1060 600 1020 520 1015 S400 1010 355 995"
@@ -135,9 +133,9 @@ def scene_svg() -> str:
              '<circle cx="-118" cy="20" r="44" fill="#f4f8ff" stroke="#1a1020" stroke-width="7"/>'
              '<path d="M-150 4 Q-118 -14 -86 4" stroke="#2a6fd1" stroke-width="10" fill="none"/>'
              '</g></g>')
-    # falling snow: three groups, each slides down one tile height in whole cycles
-    for k, (n, r) in enumerate(((18, 5), (14, 7), (10, 9)), 1):
-        p.append(f'<g class="fl fl{k}" fill="#fff" opacity=".85">{_flakes(k, n, r)}</g>')
+    # NO falling snow: it stopped at 9 PM (falling snow would hide other trails = a loophole). Stars twinkle instead.
+    for k in (1, 2):
+        p.append(f'<g class="star{k}" fill="#fff">{_stars(k, 14)}</g>')
     p.append("</svg>")
     return "".join(p)
 
@@ -156,7 +154,7 @@ def scene_view() -> str:
         f'<span>{role}</span></div>' for L, role, _w, col, ch, _a in SUS)
     return ('<div class="view" id="S">' + scene_svg()
             + '<div id="ttl">WHO KILLED THE <b>SKIER?</b></div>' + clock
-            + '<div id="stamp">SNOW STOPPED AT 9 PM</div>'
+            + '<div id="stamp">SNOW STOPPED 9 PM &middot; KILLED 10 PM</div>'
             + f'<div class="toks">{toks}</div></div>')
 
 
@@ -180,10 +178,10 @@ def build(srt: Path, out: Path) -> Path:
         add(t, f'tl.set("#{hide}",{{opacity:0}},@);')
         add(t, f'tl.set("#{show}",{{opacity:1}},@);')
 
-    # snow: whole cycles that end exactly at `end`, so the last frame matches frame 0
-    for k, speed in ((1, 260), (2, 340), (3, 430)):
-        n = max(1, round(end * speed / FALL))
-        add(0, f'tl.to(".fl{k}",{{y:{FALL},duration:{end / n:.4f},repeat:{n - 1},ease:"none"}},@);')
+    # stars twinkle in whole dim-bright cycles that end at `end` (even halves -> odd repeat, back to full opacity)
+    for k, half in ((1, 0.9), (2, 1.3)):
+        n = max(2, round(end / half) // 2 * 2)
+        add(0, f'tl.to(".star{k}",{{opacity:.3,duration:{math.floor(end / n * 1e4) / 1e4},yoyo:true,repeat:{n - 1},ease:"sine.inOut"}},@);')
     add(T("stopped"), pop % "stamp")
     # one full-screen card per suspect, cut on their word
     prev = "S"
