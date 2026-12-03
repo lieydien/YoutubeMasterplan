@@ -46,5 +46,7 @@ Worked examples (each writes its scene JSON next to itself):
 - `examples/make_millionaire.py` - "Who Killed the Millionaire?" (same no-reveal loop, but one big thing at a time:
   four big faces at frame 0, then a full-screen card per suspect, then back to frame 0). Helpers: `anim.py`
   (blink, bob, loop-safe `loop_bob`) and `timing.py` (`word_time`, `audio_len`).
+- `examples/make_skier.py` - "Who Killed the Skier?" (scene-first frame 0: one full-screen snowy crime scene with
+  the clue drawn in, small suspect tokens, a card per suspect, back to frame 0; snowfall loops in whole cycles).
 
 Renders use `--low-memory-mode --workers 1`; close Edge tabs first if free RAM is under ~1 GB.
