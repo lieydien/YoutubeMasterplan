@@ -50,5 +50,8 @@ Worked examples (each writes its scene JSON next to itself):
   the clue drawn in, small suspect tokens, a card per suspect, back to frame 0; stars twinkle in whole cycles, no snowfall since the clue says it stopped).
 - `examples/make_painter.py` - "Who Killed the Painter?" (same scene-first format; the clue is a one-of-a-kind
   paint colour on one suspect's shirt, via `character(..., stain=colour)`, with decoy stains on the others).
+- `examples/make_lighthouse.py` - "Case #5: Who Killed the Lighthouse Keeper?" (first numbered case with the follow hook
+  from `series.py`: `case_tag(n)` on frame 0, then `reveal_card`/`reveal_js` show the previous case's culprit after
+  "comment" and cut back to frame 0 on "follow", so each answer only arrives in the next case).
 
 Renders use `--low-memory-mode --workers 1`; close Edge tabs first if free RAM is under ~1 GB.

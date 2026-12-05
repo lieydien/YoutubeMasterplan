@@ -62,7 +62,7 @@ def character(cid: str, *, skin="tan", hair="slick", hair_color="#2a1c16", brows
     else:
         eyes = "".join(f'<ellipse cx="{x}" cy="214" rx="17" ry="10" fill="#fff" stroke="{OUT}" stroke-width="4"/>'
                        f'<circle cx="{x + 2}" cy="215" r="7" fill="#2b1a10"/>' for x in (ex1, ex2))
-        p.append(f'<g id="{cid}-eyes" style="transform-box:fill-box;transform-origin:center">{eyes}</g>')
+        p.append(f'<g id="{cid}-eyes">{eyes}</g>')
     # brows
     tilt = {"flat": (0, 0), "angry": (-9, 9), "raised": (8, -4)}[brows]
     for x, sgn in ((ex1, 1), (ex2, -1)):
