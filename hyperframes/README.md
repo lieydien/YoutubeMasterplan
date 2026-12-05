@@ -47,6 +47,8 @@ Worked examples (each writes its scene JSON next to itself):
   four big faces at frame 0, then a full-screen card per suspect, then back to frame 0). Helpers: `anim.py`
   (blink, bob, loop-safe `loop_bob`) and `timing.py` (`word_time`, `audio_len`).
 - `examples/make_skier.py` - "Who Killed the Skier?" (scene-first frame 0: one full-screen snowy crime scene with
-  the clue drawn in, small suspect tokens, a card per suspect, back to frame 0; snowfall loops in whole cycles).
+  the clue drawn in, small suspect tokens, a card per suspect, back to frame 0; stars twinkle in whole cycles, no snowfall since the clue says it stopped).
+- `examples/make_painter.py` - "Who Killed the Painter?" (same scene-first format; the clue is a one-of-a-kind
+  paint colour on one suspect's shirt, via `character(..., stain=colour)`, with decoy stains on the others).
 
 Renders use `--low-memory-mode --workers 1`; close Edge tabs first if free RAM is under ~1 GB.
