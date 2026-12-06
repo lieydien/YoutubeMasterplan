@@ -1,0 +1,83 @@
+{
+ "voices": {
+  "NAR": "en-US-ChristopherNeural",
+  "RAFI": "en-US-AndrewMultilingualNeural",
+  "MAYA": "en-SG-LunaNeural",
+  "BEN": "en-SG-WayneNeural",
+  "VICTOR": "en-GB-RyanNeural"
+ },
+ "rate": "+8%",
+ "gap": 0.3,
+ "pauses": {
+  "5": 0.4,
+  "10": 0.2,
+  "11": 0.5,
+  "14": 0.5
+ },
+ "lines": [
+  [
+   "RAFI",
+   "Twelve floors... of stairs. Why is the lift out of order tonight?"
+  ],
+  [
+   "MAYA",
+   "Sorry, detective! Both lifts broke down at nine o'clock. We all had to take the stairs."
+  ],
+  [
+   "RAFI",
+   "And the hotel owner?"
+  ],
+  [
+   "MAYA",
+   "Mister Hale is in room twelve oh three. He's... dead."
+  ],
+  [
+   "RAFI",
+   "Hit with his own golf trophy. Around ten o'clock."
+  ],
+  [
+   "RAFI",
+   "All of you. Where were you at ten o'clock?"
+  ],
+  [
+   "MAYA",
+   "At the front desk downstairs. The camera will show you."
+  ],
+  [
+   "BEN",
+   "I brought his dinner at half eight. He was alive, and grumpy. At ten, I was in the kitchen with the chef."
+  ],
+  [
+   "VICTOR",
+   "Don't look at me. I only just arrived, five minutes ago. I came straight up in the lift."
+  ],
+  [
+   "RAFI",
+   "One of them just lied. Did you catch it?"
+  ],
+  [
+   "NAR",
+   "Three. Two. One."
+  ],
+  [
+   "RAFI",
+   "Victor. Both lifts have been broken since nine. I just walked up twelve floors."
+  ],
+  [
+   "RAFI",
+   "You didn't come up. You were already up here, at ten."
+  ],
+  [
+   "VICTOR",
+   "He was selling the hotel... without me!"
+  ],
+  [
+   "RAFI",
+   "Twelve floors. One lie."
+  ],
+  [
+   "NAR",
+   "Next week, episode three. Follow so you don't miss it."
+  ]
+ ]
+}
