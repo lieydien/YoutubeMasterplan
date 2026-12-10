@@ -17,10 +17,18 @@ import asyncio
 import io
 import json
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
-import edge_tts
+# Trust the OS certificate store (corporate TLS proxies such as Zscaler) before edge_tts builds its SSL context,
+# the same way the main app does in app/__init__.py.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from app.utils import system_certs  # noqa: E402
+
+system_certs.install()
+
+import edge_tts  # noqa: E402
 
 SR = 24000
 

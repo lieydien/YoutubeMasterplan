@@ -1,4 +1,4 @@
-node_modules/
+﻿node_modules/
 projects/
 __pycache__/
 # rebuilt by examples/make_*.py
@@ -14,3 +14,4 @@ examples/icecream_scenes.json
 examples/score_scenes.json
 examples/ep1_scenes.json
 examples/ep2_scenes.json
+examples/ep3_scenes.json

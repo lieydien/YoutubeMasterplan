@@ -1,0 +1,55 @@
+{
+ "voices": {
+  "NAR": "en-US-ChristopherNeural",
+  "RAFI": "en-US-AndrewMultilingualNeural",
+  "CLARA": "en-GB-SoniaNeural",
+  "DEV": "en-IN-PrabhatNeural",
+  "MARCUS": "en-GB-ThomasNeural"
+ },
+ "rate": "+12%",
+ "gap": 0.25,
+ "pauses": {
+  "3": 0.35,
+  "4": 0.2,
+  "6": 0.3,
+  "7": 0.4
+ },
+ "lines": [
+  [
+   "RAFI",
+   "One of these three is lying. A painting vanished in tonight's storm. Spot the lie before I do."
+  ],
+  [
+   "CLARA",
+   "I've been at the front desk all night. The guests saw me."
+  ],
+  [
+   "DEV",
+   "I just brought the food. Look at me, I'm soaked!"
+  ],
+  [
+   "MARCUS",
+   "I just arrived. I walked ten minutes in the rain from the station. No umbrella, no coat."
+  ],
+  [
+   "NAR",
+   "Three. Two. One."
+  ],
+  [
+   "RAFI",
+   "It's been raining hard since eight. Ten minutes in that rain..."
+  ],
+  [
+   "RAFI",
+   "and not one drop on you, Marcus. You were here long before the storm."
+  ],
+  [
+   "MARCUS",
+   "That painting should have been mine!"
+  ],
+  [
+   "NAR",
+   "Episode four, next week. Follow Detective Rafi."
+  ]
+ ]
+}

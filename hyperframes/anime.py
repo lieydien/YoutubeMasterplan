@@ -3,6 +3,7 @@
 bust(cid, **look) returns an <svg> 600x720 viewBox bust with parts the timeline can drive:
   #{cid}-eyes    blink (scaleY)            #{cid}-mo   open mouth, opacity 0 (flap while talking)
   #{cid}-sweat   sweat drop, opacity 0     #{cid}-shock  "!" mark, opacity 0
+  wet=True draws rain drops on the hair, a drip off the chin and streaks on the clothes (rain clues).
 Expressions are baked per instance (brows / mouth), so each shot can use its own mood.
 """
 
@@ -57,7 +58,7 @@ def _mouth(kind: str) -> str:
 def bust(cid: str, *, skin="#f1c9a5", shade="#d9a47e", hair="spiky", hair_color="#1d1b2e", hair_hi="#4a4870",
          iris="#6b4a2a", eye_h=1.0, brows="neutral", mouth="neutral", outfit="#2f4f8a", outfit_dark="#22396a",
          shirt="#f4f1ea", tie=None, lapels=False, earrings=None, blush=False, sweat=False, shock=False,
-         width=600) -> str:
+         wet=False, width=600) -> str:
     back, front = HAIR[hair]
     da, dy = BROWS[brows]
     h = width * 720 / 600
@@ -102,6 +103,10 @@ def bust(cid: str, *, skin="#f1c9a5", shade="#d9a47e", hair="spiky", hair_color=
           *[f'<path d="{s}" fill="{hair_color}" stroke="{O}" stroke-width="6" stroke-linejoin="round"/>' for s in SPIKES.get(hair, [])],
           f'<path d="M226 150 Q300 118 378 148" stroke="{hair_hi}" stroke-width="12" fill="none" stroke-linecap="round" '
           f'opacity=".7"/>',
+          *([f'<path d="M{x} {y} q-11 18 0 25 q11 -7 0 -25 Z" fill="#8fd3ff" stroke="{O}" stroke-width="3.5"/>'
+             for x, y in ((210, 196), (300, 150), (392, 186), (160, 300), (446, 312), (300, 528), (196, 610), (420, 640))]
+            + [f'<path d="M{x} {y} l-6 34" stroke="#bfe6ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>'
+               for x, y in ((110, 660), (150, 680), (470, 650), (510, 676), (240, 690))] if wet else []),
           f'<path id="{cid}-sweat" opacity="{int(sweat)}" d="M448 250 q-16 26 0 34 q16 -8 0 -34 Z" fill="#8fd3ff" stroke="{O}" '
           f'stroke-width="4"/>',
           f'<g id="{cid}-shock" opacity="{int(shock)}"><path d="M470 150 l24 -60 l18 8 l-30 58 Z M466 172 l10 4 l-6 12 l-10 -4 Z" '
@@ -120,6 +125,16 @@ CAST = {
     "VICTOR": dict(skin="#f0c8a0", shade="#d3a27c", hair="slick", hair_color="#6b6f7a", hair_hi="#a3a8b5", iris="#4a6a9a",
                    eye_h=0.78, outfit="#5a1f2e", outfit_dark="#3f1420", shirt="#f4f1ea", tie="#c8a03a", lapels=True),
 }
+
+
+CAST.update({
+    "CLARA": dict(skin="#f6d6b8", shade="#ddb193", hair="bob", hair_color="#16161f", hair_hi="#4a4a6a", iris="#8a55c8",
+                  outfit="#3b3b4a", outfit_dark="#2a2a36", shirt="#f4f1ea", earrings="#cfd6e0", blush=True),
+    "DEV": dict(skin="#a86e48", shade="#8a5532", hair="short", hair_color="#141414", hair_hi="#3d3d3d", iris="#3a2416",
+                outfit="#2f8a4a", outfit_dark="#1f6a36", shirt="#f2c230"),
+    "MARCUS": dict(skin="#f3d2b4", shade="#d9ad8c", hair="slick", hair_color="#d9b45a", hair_hi="#f4dc96", iris="#3a8a8a",
+                   eye_h=0.82, outfit="#1f2a4a", outfit_dark="#141c34", shirt="#f4f1ea", tie="#4a9adf", lapels=True),
+})
 
 
 def cast(who: str, cid: str, **mood) -> str:
