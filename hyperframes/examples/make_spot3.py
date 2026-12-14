@@ -102,16 +102,18 @@ def scene(b: bool) -> str:
     return "".join(s) + "</svg>"
 
 
-def hit_divs() -> str:
+def hit_divs(hits: dict) -> str:
     h = ""
-    for name, (cx, cy, r) in HITS.items():
+    for name, (cx, cy, r) in hits.items():
         for tag, top in (("a", PANEL_A), ("b", PANEL_B)):
             h += (f'<div class="hit" id="h{name}{tag}" style="left:{PANEL_X + cx - r}px;top:{top + cy - r}px;'
                   f'width:{2 * r}px;height:{2 * r}px;box-sizing:border-box"></div>')
     return h
 
 
-def build(task: Path, out: Path) -> Path:
+def build(task: Path, out: Path, scene_fn=None, hits: dict | None = None) -> Path:
+    """Shared by later Spot the Difference Shorts: pass their own scene(b) and {word: (cx, cy, r)}."""
+    scene_fn, hits = scene_fn or scene, hits or HITS
     lines = json.loads((task / "lines.json").read_text(encoding="utf-8"))
     assert len(lines) == 6, len(lines)
     srt = task / "subtitle.srt"
@@ -127,14 +129,14 @@ def build(task: Path, out: Path) -> Path:
         add(t, pop % "#timer")
     add(t_go, f'tl.fromTo("#tbar",{{scaleX:1}},{{scaleX:0,duration:{SECS},ease:"none",immediateRender:false}},@);')
 
-    for name in HITS:
+    for name in hits:
         t = word_time(srt, name)
         for tag in "ab":
             add(t, f'tl.set("#h{name}{tag}",{{opacity:1}},@);')
             add(t, pop % f"#h{name}{tag}")
 
     t_back = word_time(srt, "follow")  # reset to the frame-0 look so the loop is seamless
-    for name in HITS:
+    for name in hits:
         for tag in "ab":
             add(t_back, f'tl.set("#h{name}{tag}",{{opacity:0}},@);')
     add(t_back, 'tl.set("#tm0",{opacity:0},@);tl.set("#tm7",{opacity:1},@);tl.set("#tbar",{scaleX:1},@);')
@@ -145,9 +147,9 @@ def build(task: Path, out: Path) -> Path:
             'fill="#1b1530"/></svg>'
             '<div class="ttl"><h1>SPOT 3 DIFFERENCES</h1><h2>CAN YOU FIND ALL 3 IN 7 SECONDS?</h2></div>'
             '<div id="tbar"></div>'
-            f'<div class="panel" style="top:{PANEL_A}px">{scene(False)}</div>'
-            f'<div class="panel" style="top:{PANEL_B}px">{scene(True)}</div>'
-            + hit_divs()
+            f'<div class="panel" style="top:{PANEL_A}px">{scene_fn(False)}</div>'
+            f'<div class="panel" style="top:{PANEL_B}px">{scene_fn(True)}</div>'
+            + hit_divs(hits)
             + '<div id="timer">' + "".join(f'<span id="tm{n}" style="opacity:{int(n == SECS)}">{n}</span>'
                                            for n in range(SECS, -1, -1)) + "</div></div>")
     spec = {"bgm_volume": 0.10, "theme": THEME, "css": CSS_S,
