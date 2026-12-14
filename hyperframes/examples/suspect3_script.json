@@ -1,0 +1,14 @@
+{
+ "voices": {"NAR": "en-US-ChristopherNeural"},
+ "rate": "+16%",
+ "gap": 0.3,
+ "pauses": {"0": 0.4, "1": 0.2, "2": 1.2, "3": 0.35, "4": 0.4},
+ "lines": [
+  ["NAR", "Memorize his face. You're the only witness."],
+  ["NAR", "Which one was it? One, two, three, or four?"],
+  ["NAR", "Lock it in."],
+  ["NAR", "It was number four. Same face, new jacket, no chain."],
+  ["NAR", "If you picked three, you matched the gold chain, not the face."],
+  ["NAR", "Follow for tomorrow's test."]
+ ]
+}
