@@ -22,7 +22,7 @@ HTML/GSAP motion graphics rendered frame-by-frame to MP4.
 3. Build, check, render (from this folder):
    ```
    ..\.venv\Scripts\python.exe mpt_hf.py --task ..\storage\tasks\<uuid> --scenes my_scenes.json ^
-       --out projects\<name> --bgm ..\resource\songs\output003.mp3 --render
+       --out projects\<name> --bgm <bgm.py output> --render
    ```
    Preview / check by hand inside `projects\<name>`:
    `node %USERPROFILE%\.claude\skills\hyperframes\scripts\plugin-cli.mjs check` / `snapshot --at 0,5,10` / `preview`.

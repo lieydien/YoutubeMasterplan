@@ -1,0 +1,14 @@
+{
+ "voices": {"NAR": "en-US-ChristopherNeural"},
+ "rate": "+10%",
+ "gap": 0.3,
+ "pauses": {"1": 7.4, "2": 0.25, "3": 0.25, "4": 0.45},
+ "lines": [
+  ["NAR", "Spot three differences between these crime scenes before the timer runs out."],
+  ["NAR", "Seven seconds. Go."],
+  ["NAR", "Time's up! One. The safe."],
+  ["NAR", "Two. The phone."],
+  ["NAR", "Three. The mug."],
+  ["NAR", "Got all three? Follow for tomorrow's test."]
+ ]
+}
