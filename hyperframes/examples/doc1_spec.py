@@ -31,7 +31,7 @@ ENTRIES = [
   [("Number one. The Great Emu War.", ("entry", 1, "The Great Emu War", "Western Australia · 1932")),
    ("After the First World War, Australia gave thousands of veterans land to farm wheat in the west. "
     "Then, in 1932, around twenty thousand emus arrived and started eating the crops.",
-    ("image", "emu.jpg", "An emu, the six-foot bird that can run 50 km/h", "Public domain")),
+    ("image", "emu.jpg", "Emus coming to drink, Western Australia, 1932", "Public domain")),
    ("The farmers asked for help, and the government sent the army: Major Meredith, two soldiers, "
     "two machine guns, and ten thousand rounds of ammunition.",
     ("fact", "2 machine guns", "versus about 20,000 emus")),
@@ -49,7 +49,7 @@ ENTRIES = [
   [("Number two. The town that couldn't stop dancing.", ("entry", 2, "The Dancing Plague", "Strasbourg · 1518")),
    ("In July 1518, a woman stepped into a street in Strasbourg and began to dance. "
     "There was no music. She kept going for days.",
-    ("image", "dancing_plague.jpg", "Dancers at Molenbeek, after Pieter Bruegel", "Public domain")),
+    ("image", "dancing_plague.jpg", "Pilgrimage to Molenbeek, after Pieter Bruegel", "Public domain")),
    ("Within weeks, dozens of people had joined her. Some accounts say hundreds.",
     ("fact", "Hundreds", "of people dancing in the streets, by some accounts")),
    ("The city's doctors decided the cause was hot blood, and that the cure was more dancing. "
@@ -84,7 +84,7 @@ ENTRIES = [
     ("entry", 4, "The London Beer Flood", "London · 1814")),
    ("In October 1814, at the Horse Shoe Brewery near Tottenham Court Road, "
     "an enormous wooden vat full of beer gave way.",
-    ("image", "beer_flood.jpg", "The Horse Shoe Brewery, Tottenham Court Road", "Public domain")),
+    ("image", "beer_flood.jpg", "Meux's Horse Shoe Brewery, Tottenham Court Road", "Public domain")),
    ("It set off the vats beside it. More than a million litres of dark beer smashed through the brewery wall "
     "and into the crowded streets of St Giles, one of London's poorest neighbourhoods.",
     ("fact", "1,000,000+ litres", "of beer, through a brick wall")),
@@ -113,7 +113,7 @@ ENTRIES = [
   # 6 ---------------------------------------------------------------------------------------------
   [("Number six. Two empires, one pig.", ("entry", 6, "The Pig War", "San Juan Island · 1859")),
    ("In 1859, both the United States and Britain claimed the San Juan Islands, between Washington and Canada.",
-    ("image", "san_juan.jpg", "English Camp, San Juan Island", "Public domain")),
+    ("image", "san_juan.jpg", "British troops leave San Juan Island, 1872", "Public domain")),
    ("One June morning, an American farmer named Lyman Cutlar found a pig eating his potatoes, and shot it. "
     "The pig belonged to an Irishman who worked for the British Hudson's Bay Company.",
     ("line", "A pig. A potato patch. A gunshot.")),
@@ -240,7 +240,7 @@ ENTRIES = [
     ("entry", 14, "The Great Moon Hoax", "New York · 1835")),
    ("In August 1835, the New York Sun newspaper ran a series of stories saying a famous astronomer, "
     "Sir John Herschel, had found life on the Moon.",
-    ("image", "moon_hoax.jpg", "The Sun's lithograph of the 'lunar animals', 1835", "Public domain")),
+    ("image", "moon_hoax.jpg", "'Lunar animals and other objects', lithograph, 1835", "Public domain")),
    ("They described forests, beaches, blue unicorns, beavers that walked on two legs, "
     "and people with bat wings, flying over the lakes.",
     ("line", "Unicorns. Walking beavers. Bat-people.")),
@@ -255,7 +255,7 @@ ENTRIES = [
     ("entry", 15, "Violet Jessop", "The Atlantic · 1911 to 1916")),
    ("Violet Jessop worked as a stewardess on ocean liners. In 1911 she was aboard the Olympic "
     "when it collided with a British warship. The Olympic made it back to port.",
-    ("image", "jessop.jpg", "Violet Jessop", "Public domain")),
+    ("image", "jessop.jpg", "Violet Jessop in her nursing uniform", "Public domain")),
    ("The next year, she took a job on the Olympic's sister ship. It was called the Titanic.",
     ("line", "Her next ship: the Titanic.")),
    ("She survived in lifeboat sixteen. Four years later, during the First World War, she was a nurse on a third sister ship, "
@@ -270,13 +270,13 @@ ENTRIES = [
     ("entry", 16, "The Year Without a Summer", "The Northern Hemisphere · 1816")),
    ("In April 1815, Mount Tambora in Indonesia exploded. It was the largest volcanic eruption in recorded history, "
     "and it threw so much ash into the sky that it dimmed the sun around the world.",
-    ("line", "The largest eruption in recorded history.")),
+    ("image", "tambora.jpg", "Mount Tambora, Sumbawa, Indonesia", "Public domain")),
    ("The next year, 1816, it snowed in New England in June. There was frost in July and August. "
     "Crops failed across Europe, and there were food riots.",
     ("fact", "June 1816", "snow in New England")),
    ("And in Switzerland, endless rain kept a group of friends stuck inside a villa by a lake. "
     "One of them was Lord Byron. Yes, the bear owner.",
-    ("line", "Stuck indoors: Lord Byron, and friends.")),
+    ("image", "byron.jpg", "Lord Byron", "Public domain")),
    ("Byron challenged everyone to write a ghost story. An eighteen-year-old guest named Mary Shelley "
     "came up with a story about a scientist who builds a living man. She called it Frankenstein.",
     ("image", "frankenstein.jpg", "Frontispiece of Frankenstein, 1831", "Public domain"))],
@@ -286,7 +286,7 @@ ENTRIES = [
     ("entry", 17, "Hiroo Onoda", "Lubang Island, Philippines · 1944 to 1974")),
    ("In December 1944, Lieutenant Hiroo Onoda of the Japanese army was sent to a small island in the Philippines "
     "with one order: never surrender.",
-    ("image", "onoda.jpg", "Hiroo Onoda, 1944", "Public domain")),
+    ("image", "onoda.jpg", "Hiroo Onoda as a young officer", "Public domain")),
    ("The war ended the next year. Leaflets announced it. Onoda decided they were enemy tricks, "
     "and stayed in the jungle with a few other soldiers.",
     ("line", "The war ended. He didn't believe it.")),
@@ -295,7 +295,7 @@ ENTRIES = [
     ("fact", "29 years", "in the jungle")),
    ("In 1974, a young Japanese traveller found him. Onoda said he would only surrender if his commanding officer "
     "ordered him to. So Japan flew his old commander to the island, who read him the order in person.",
-    ("line", "He waited for an order. It came in 1974.")),
+    ("image", "onoda_surrender.jpg", "Onoda's surrender, March 1974", "Public domain")),
    ("Hiroo Onoda handed over his sword, almost thirty years after the war had ended.",
     ("fact", "1974", "his war finally ended"))],
 ]
@@ -327,7 +327,7 @@ EXTRA = {
       ("line", "Poisoned bread? Probably not."))],
  3: [(1, "Why was there a tank of molasses that size in the middle of a city? It was turned into industrial alcohol, "
          "which was used to make explosives during the First World War.",
-      ("line", "The molasses was for making explosives.")),
+      ("image", "molasses_tank.jpg", "The molasses tank, before it burst", "Public domain")),
      (5, "The rescue went on for days. Fireboats sprayed the streets with salt water, "
          "and people said the harbour stayed brown into the summer. "
          "The court case that followed helped change the rules, so engineers had to check and sign off on structures like this.",
