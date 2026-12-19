@@ -121,6 +121,9 @@ def card(vis, chapter, images: Path) -> Image.Image:
         if p.exists():
             return photo(p, vis[2], chapter)
         vis, kind = ("line", vis[2]), "line"
+    if kind == "full":
+        return full(images / vis[1], vis[2], chapter, *(vis[3] if len(vis) > 3 else (0.5, 0.5, 1.0)),
+                    vis[4] if len(vis) > 4 else None)
     im = BACK.copy()
     d = ImageDraw.Draw(im)
     if kind == "entry":
@@ -176,10 +179,35 @@ def photo(path: Path, caption: str, chapter) -> Image.Image:
     return cover
 
 
+def full(path: Path, caption: str, chapter, fx=0.5, fy=0.5, zoom=1.0, big=None) -> Image.Image:
+    """Full-screen crop centred on (fx, fy) (0-1 of the picture); zoom 1 = widest 16:9 crop that fits."""
+    src = Image.open(path).convert("RGB")
+    cw = min(src.width, src.height * W / H) / zoom
+    ch = cw * H / W
+    x = min(max(fx * src.width - cw / 2, 0), src.width - cw)
+    y = min(max(fy * src.height - ch / 2, 0), src.height - ch)
+    im = src.resize((W, H), Image.LANCZOS, box=(x, y, x + cw, y + ch))
+    g = np.linspace(0, 1, H)[:, None]
+    dark = 0.55 * np.clip(1 - g / 0.16, 0, 1) + (0.8 if big else 0.6) * np.clip((g - (0.45 if big else 0.75)) / 0.4, 0, 1)
+    im = Image.fromarray((np.array(im) * (1 - dark[..., None])).astype(np.uint8))
+    d = ImageDraw.Draw(im, "RGBA")
+    if big:
+        f, lines = fit_text(d, big, SERIF_B, 120, 1600, 2)
+        block(d, lines, f, W / 2, H - 290, GOLD)
+    if caption:
+        f = font(SANS, 38)
+        d.rectangle([(60, H - 128), (66, H - 72)], fill=GOLD + (255,))
+        d.text((88, H - 100), caption, font=f, fill=INK, anchor="lm")
+    chapter_tag(d, chapter)
+    return im
+
+
 # ---------------------------------------------------------------- video
-def segment(png: Path, out: Path, dur: float, fade: bool):
+def segment(png: Path, out: Path, dur: float, fade: bool, move: int = 0):
     n = max(int(round(dur * FPS)), 1)
-    vf = (f"scale=3840:-1,zoompan=z='1+0.05*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    z, x = [(f"1+0.05*on/{n}", "iw/2-(iw/zoom/2)"), (f"1.08-0.07*on/{n}", "iw/2-(iw/zoom/2)"),
+            ("1.08", f"(iw-iw/zoom)*on/{n}"), ("1.08", f"(iw-iw/zoom)*(1-on/{n})")][move]
+    vf = (f"scale=3840:-1,zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)'"
           f":d={n}:s={W}x{H}:fps={FPS}")
     if fade:
         vf += ",fade=t=in:st=0:d=0.5"
@@ -234,10 +262,21 @@ def main():
     starts = [0.0] + [ln["start"] - 0.15 for ln in lines[1:]]
     durs = [e - s for s, e in zip(starts, starts[1:] + [total])]
 
-    # 2. cards
-    for i, b in enumerate(beats):
-        card(b["vis"], b["chapter"], a.images).save(cards / f"{i:03d}.png")
-    print(f"{len(beats)} beats, {total / 60:.1f} min")
+    # 2. cards: a beat's visual may be a list of visuals that share its time equally
+    shots = []
+    for b, dur in zip(beats, durs):
+        vs = b["vis"] if isinstance(b["vis"], list) else [b["vis"]]
+        shots += [(v, b["chapter"], dur / len(vs)) for v in vs]
+    # snap shot lengths to whole frames on the running total, so rounding never drifts from the voice
+    t, snapped = 0.0, []
+    for v, ch, dur in shots:
+        f0, t = round(t * FPS), t + dur
+        snapped.append((v, ch, (round(t * FPS) - f0) / FPS))
+    shots = snapped
+    for i, (v, ch, _) in enumerate(shots):
+        card(v, ch, a.images).save(cards / f"{i:03d}.png")
+    pics = sum(d for v, _, d in shots if v[0] in ("image", "full"))
+    print(f"{len(beats)} beats, {len(shots)} shots, {total / 60:.1f} min, pictures {pics / total:.0%} of the time")
     if a.cards_only:
         return
 
@@ -245,9 +284,10 @@ def main():
     segs = out / "segs"
     segs.mkdir(exist_ok=True)
     with ThreadPoolExecutor(a.jobs) as ex:
-        list(ex.map(lambda i: segment(cards / f"{i:03d}.png", segs / f"{i:03d}.mp4", durs[i],
-                                      beats[i]["vis"][0] in ("entry", "title")), range(len(beats))))
-    (segs / "list.txt").write_text("".join(f"file '{i:03d}.mp4'\n" for i in range(len(beats))))
+        list(ex.map(lambda i: segment(cards / f"{i:03d}.png", segs / f"{i:03d}.mp4", shots[i][2],
+                                      shots[i][0][0] in ("entry", "title"),
+                                      i % 4 if shots[i][0][0] == "full" else 0), range(len(shots))))
+    (segs / "list.txt").write_text("".join(f"file '{i:03d}.mp4'\n" for i in range(len(shots))))
     video = out / "video.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(segs / "list.txt"),
                     "-c", "copy", str(video)], check=True)
