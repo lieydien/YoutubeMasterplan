@@ -188,7 +188,7 @@ def segment(png: Path, out: Path, dur: float, fade: bool):
 
 
 def loudness(args: list[str]) -> float:
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *args, "-f", "null", "-"],
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *args, "-vn", "-f", "null", "-"],
                        capture_output=True, text=True)
     txt = r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1]
     return float(json.loads(txt)["input_i"])
@@ -219,7 +219,7 @@ def main():
 
     # 1. narration (cached)
     lines_f = a.task / "lines.json"
-    if not lines_f.exists() or len(json.loads(lines_f.read_text())) != len(beats):
+    if not lines_f.exists() or [x["text"] for x in json.loads(lines_f.read_text(encoding="utf-8"))] != [b["text"] for b in beats]:
         pauses = {}
         for i, b in enumerate(beats):
             if b.get("first"):
@@ -228,7 +228,7 @@ def main():
                 pauses[str(i)] = 1.2
         dialogue.record({"voices": {"N": spec.VOICE}, "rate": spec.RATE, "gap": 0.45, "pauses": pauses,
                          "lines": [["N", b["text"]] for b in beats]}, a.task)
-    lines = json.loads(lines_f.read_text())
+    lines = json.loads(lines_f.read_text(encoding="utf-8"))
     voice = a.task / "audio.mp3"
     total = lines[-1]["end"] + 2.5
     starts = [0.0] + [ln["start"] - 0.15 for ln in lines[1:]]

@@ -58,15 +58,16 @@ ENTRIES = [
    ("It made things worse. Some chronicles say dancers collapsed from exhaustion, "
     "though historians still argue about how many, if any, actually died.",
     ("line", "Some collapsed. Historians still argue how many.")),
-   ("In the end, the dancers were taken to a mountain shrine to pray, and slowly it stopped. "
-    "Today, most historians think it was a mass panic, brought on by famine, disease and fear.",
+   ("In the end, the dancers were taken to a mountain shrine to pray, and slowly it stopped.",
+    ("line", "Taken to a shrine, to pray.")),
+   ("Today, most historians think it was a mass panic, brought on by famine, disease and fear.",
     ("line", "A whole town, caught in a panic."))],
 
   # 3 ---------------------------------------------------------------------------------------------
   [("Number three. A wave of molasses.", ("entry", 3, "The Great Molasses Flood", "Boston · 1919")),
    ("On January 15th, 1919, in Boston's North End, a giant steel tank full of molasses burst open.",
     ("image", "molasses_flood.jpg", "The North End after the flood, January 1919", "Public domain")),
-   ("It held about eight and a half million litres. The wave that came out was up to seven metres high, "
+   ("The tank had held nearly nine million litres. The wave that came out was up to seven metres high, "
     "and moved faster than a person could run.",
     ("fact", "8.7 million litres", "of molasses, in one wave")),
    ("It knocked buildings off their foundations and bent the steel of an elevated railway. "
@@ -85,7 +86,7 @@ ENTRIES = [
    ("In October 1814, at the Horse Shoe Brewery near Tottenham Court Road, "
     "an enormous wooden vat full of beer gave way.",
     ("image", "beer_flood.jpg", "Meux's Horse Shoe Brewery, Tottenham Court Road", "Public domain")),
-   ("It set off the vats beside it. More than a million litres of dark beer smashed through the brewery wall "
+   ("When the vat burst, it set off the ones beside it. More than a million litres of dark beer smashed through the brewery wall "
     "and into the crowded streets of St Giles, one of London's poorest neighbourhoods.",
     ("fact", "1,000,000+ litres", "of beer, through a brick wall")),
    ("Eight people died, most of them in homes that flooded from below.",
@@ -98,7 +99,7 @@ ENTRIES = [
   [("Number five. The shortest war in history.", ("entry", 5, "The 38-Minute War", "Zanzibar · 1896")),
    ("On August 25th, 1896, the Sultan of Zanzibar died, and his cousin Khalid took the palace "
     "without Britain's approval.",
-    ("image", "zanzibar.jpg", "The Sultan's palace after the bombardment", "Public domain")),
+    ("line", "The Sultan dies. His cousin takes the palace.")),
    ("Britain gave him an ultimatum: step down by nine o'clock on the morning of the 27th. He refused.",
     ("line", "Deadline: 9:00 a.m.")),
    ("At two minutes past nine, British warships opened fire on the palace. "
@@ -129,7 +130,7 @@ ENTRIES = [
 
   # 7 ---------------------------------------------------------------------------------------------
   [("Number seven. A trial with a dead defendant.", ("entry", 7, "The Cadaver Synod", "Rome · 897")),
-   ("In January of the year 897, Pope Stephen the Sixth ordered the body of the previous pope, "
+   ("In January of the year 897, Pope Stephen the Sixth ordered the body of a former pope, "
     "Formosus, to be dug up. He had been dead for months.",
     ("image", "cadaver_synod.jpg", "Pope Formosus and Stephen VI, Jean-Paul Laurens, 1870", "Public domain")),
    ("The corpse was dressed in papal robes, propped up on a throne, and put on trial. "
@@ -195,7 +196,7 @@ ENTRIES = [
     "He swung the axe, and the chicken walked away.",
     ("line", "The axe fell. The chicken walked away.")),
    ("The blade had missed the jugular vein and left most of the brain stem, which controls breathing and heartbeat. "
-    "So Mike kept going: walking, balancing on a perch, even trying to crow.",
+    "So the chicken, soon named Mike, kept going: walking, balancing on a perch, even trying to crow.",
     ("line", "The brain stem survived. So did Mike.")),
    ("Olsen fed him with an eyedropper, straight into his throat. Mike became famous, toured the country "
     "and appeared in Life magazine.",
@@ -319,38 +320,38 @@ EXTRA = {
          "When the emus returned in later years, the government tried a bounty instead, paying farmers per bird. "
          "Tens of thousands were claimed. It worked far better than the machine guns.",
       ("line", "A bounty did what the army couldn't."))],
- 2: [(5, "Strasbourg wasn't the only town this happened to. Outbreaks of dancing were reported in Europe for centuries, "
+ 2: [(6, "Strasbourg wasn't the only town this happened to. Outbreaks of dancing were reported in Europe for centuries, "
          "especially along the river Rhine. 1518 is just the best recorded, with doctors' notes and council records that still survive.",
       ("line", "It happened again and again, for centuries.")),
-     (5, "One old theory blames ergot, a mould on rye bread that causes hallucinations. Most historians doubt it now. "
+     (6, "One old theory blames ergot, a mould on rye bread that causes hallucinations. Most historians doubt it now. "
          "Ergot cuts off blood flow to the arms and legs, which would make dancing for days almost impossible.",
       ("line", "Poisoned bread? Probably not."))],
- 3: [(1, "Why was there a tank of molasses that size in the middle of a city? It was turned into industrial alcohol, "
+ 3: [(2, "Why was there a tank of molasses that size in the middle of a city? It was turned into industrial alcohol, "
          "which was used to make explosives during the First World War.",
       ("image", "molasses_tank.jpg", "The molasses tank, before it burst", "Public domain")),
      (5, "The rescue went on for days. Fireboats sprayed the streets with salt water, "
-         "and people said the harbour stayed brown into the summer. "
-         "The court case that followed helped change the rules, so engineers had to check and sign off on structures like this.",
-      ("line", "It changed the rules on who signs off a building."))],
+         "and people said the harbour stayed brown into the summer."
+         "",
+      ("line", "The harbour stayed brown into the summer."))],
  4: [(2, "About an hour before, a metal hoop around one of the vats had slipped off. "
          "The clerk who noticed was told it was nothing to worry about.",
       ("line", "An hour earlier, a hoop slipped off.")),
      (4, "Among the dead were a mother and her young daughter, who had been sitting down to tea.",
       ("line", "A mother and daughter, at tea."))],
- 5: [(3, "Khalid had a few thousand defenders, some old cannons, and one royal yacht, the Glasgow. "
+ 5: [(4, "Khalid had a few thousand defenders, some old cannons, and one royal yacht, the Glasgow. "
          "British shells sank it in the harbour, in front of the palace.",
       ("line", "One royal yacht. Sunk in minutes.")),
      (5, "Britain installed a sultan it preferred, and the next year, under British pressure, "
          "slavery was finally abolished in Zanzibar.",
       ("line", "A year later, slavery was abolished there."))],
- 6: [(3, "The American officer in charge was Captain George Pickett. A few years later, "
+ 6: [(4, "The American officer in charge was Captain George Pickett. A few years later, "
          "he'd lead the most famous charge of the American Civil War, at Gettysburg.",
       ("line", "The officer: George Pickett, later of Gettysburg.")),
-     (5, "Today the island is a national historical park. And at the old British camp, park rangers still raise "
+     (6, "Today the island is a national historical park. And at the old British camp, park rangers still raise "
          "the British flag every day, one of the very few places the US government does that.",
       ("line", "A US park that still raises the British flag."))],
- 7: [(1, "Why would anyone do this? Politics. Formosus had crowned an emperor from a rival family, "
-         "and Stephen was backed by the other side. Putting Formosus on trial wiped out everything he'd done.",
+ 7: [(3, "Why would anyone do this? Politics. Formosus had crowned an emperor from a rival family, "
+         "and Stephen was backed by the other side. A guilty verdict would wipe out everything he'd done.",
       ("line", "Not madness. Politics.")),
      (5, "The story goes that the body washed up on the riverbank and was hidden by a monk. "
          "It was later reburied in Saint Peter's, and a later pope banned putting dead people on trial.",
@@ -358,7 +359,7 @@ EXTRA = {
  8: [(2, "This wasn't just giggling. Those affected cried, fainted, and had trouble breathing, "
          "and the attacks came back again and again. As far as we know, nobody died.",
       ("line", "Crying. Fainting. Then laughing again.")),
-     (4, "Researchers later pointed to stress: strict schools, a country that had just become independent, "
+     (5, "Researchers point to what the girls were living through: strict schools, a country that had just become independent, "
          "and big changes at home. When people are under that kind of pressure, symptoms can spread like a rumour.",
       ("line", "Stress can spread like a rumour."))],
  9: [(4, "The bear was only the beginning. Years later in Italy, his friend Percy Shelley listed Byron's household: "
@@ -368,23 +369,23 @@ EXTRA = {
      (4, "And his favourite dog, Boatswain, got a marble monument at Byron's family home, "
          "bigger than most people's graves, with a poem Byron wrote for him.",
       ("line", "His dog got a marble monument."))],
- 10: [(3, "At first, one scientist claimed it wasn't meat at all, but a kind of algae that swells up in the rain. "
+ 10: [(4, "At first, one scientist claimed it wasn't meat at all, but a kind of algae that swells up in the rain. "
           "That didn't last. Under the microscope, it was clearly animal tissue.",
        ("line", "Algae? No. Animal tissue.")),
       (5, "One of the samples is still kept in a jar at Transylvania University, in Kentucky. "
           "Yes, that's really its name.",
        ("line", "A sample is still kept in a jar."))],
- 11: [(2, "Olsen took Mike to the University of Utah, where scientists examined him and worked out why he'd survived. "
+ 11: [(3, "Olsen took Mike to the University of Utah, where scientists examined him and worked out why he'd survived. "
           "A blood clot had stopped him bleeding to death.",
        ("line", "A blood clot saved his life.")),
       (4, "Other farmers tried to copy it with their own chickens. None of them are known to have lasted "
           "anywhere near as long as Mike.",
        ("line", "Copycats tried. None lasted."))],
- 12: [(3, "His doctor, John Harlow, cleaned the wound. Weeks later it became infected and Gage nearly died, "
+ 12: [(4, "His doctor, John Harlow, cleaned the wound. Weeks later it became infected and Gage nearly died, "
           "but he pulled through.",
        ("line", "An infection nearly killed him. He survived.")),
       (5, "Today, his skull and the iron rod sit side by side at Harvard's medical museum. "
-          "And the only known photo of him wasn't identified until 2009.",
+          "And it wasn't until 2009 that a photo of him was identified.",
        ("line", "His skull and the rod are still on display."))],
  13: [(3, "Train drivers would blow the whistle a set number of times to ask for a track. "
           "Jack learned to count the whistles and pull the matching lever, often before Wide could tell him.",
@@ -400,7 +401,7 @@ EXTRA = {
        ("line", "A stranger's baby, handed to her in the lifeboat.")),
       (5, "Newspapers later called her Miss Unsinkable.",
        ("line", "\u2018Miss Unsinkable\u2019"))],
- 16: [(1, "Tens of thousands of people in Indonesia died, from the eruption itself and the famine afterwards. "
+ 16: [(2, "Tens of thousands of people in Indonesia died, from the eruption itself and the famine afterwards. "
           "Estimates run from about seventy thousand to more than ninety thousand.",
        ("fact", "70,000+", "people killed by the eruption and the famine after it")),
       (5, "That same summer, Byron's doctor, John Polidori, wrote The Vampyre, the story that helped create "

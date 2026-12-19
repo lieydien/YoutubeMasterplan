@@ -19,6 +19,7 @@ import json
 import subprocess
 import sys
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 # Trust the OS certificate store (corporate TLS proxies such as Zscaler) before edge_tts builds its SSL context,
@@ -60,15 +61,20 @@ def record(script: dict, task: Path, tries: int = 6) -> list[dict]:
     voices, rate, gap = script["voices"], script.get("rate", "+8%"), float(script.get("gap", 0.3))
     pcm, srt, lines, t = bytearray(), [], [], 0.25
     pcm += b"\0\0" * int(SR * t)
-    for i, (who, text) in enumerate(script["lines"]):
+
+    def speak(line):
+        who, text = line
         for k in range(tries):
             try:
                 mp3, words = asyncio.run(_speak(text, voices[who], rate))
-                break
+                return _to_pcm(mp3), words
             except Exception:  # Edge TTS drops connections now and then
                 if k == tries - 1:
                     raise
-        raw = _to_pcm(mp3)
+
+    with ThreadPoolExecutor(4) as ex:
+        spoken = list(ex.map(speak, script["lines"]))
+    for i, ((who, text), (raw, words)) in enumerate(zip(script["lines"], spoken)):
         dur = len(raw) / 2 / SR
         srt += [(t + a, t + b, w) for a, b, w in words]
         lines.append({"i": i, "who": who, "text": text, "start": round(t, 3), "end": round(t + dur, 3)})
