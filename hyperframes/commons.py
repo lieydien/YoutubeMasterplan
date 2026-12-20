@@ -7,6 +7,7 @@
 """
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -21,15 +22,18 @@ UA = {"User-Agent": "InfraObscuraDocBuilder/1.0 (one-off; low volume)"}
 API = "https://commons.wikimedia.org/w/api.php?"
 
 
-def get(url: str, tries: int = 5) -> bytes:
+def get(url: str, tries: int = 7) -> bytes:
     for k in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
         except Exception as e:
             if k == tries - 1:
                 raise
-            print("  retry", type(e).__name__, str(e)[:80], flush=True)
-            time.sleep(12 * (k + 1))
+            wait = 12 * (k + 1)
+            if getattr(e, "code", 0) == 429:  # rate limited: honour Retry-After, else back off for a minute or more
+                wait = max(int(e.headers.get("Retry-After") or 0), 60 * (k + 1))
+            print("  retry", type(e).__name__, str(e)[:60], f"wait {wait}s", flush=True)
+            time.sleep(wait)
 
 
 def search(a):
@@ -79,9 +83,10 @@ def fetch(a):
     for name, key in json.loads(a.picks.read_text(encoding="utf-8")).items():
         e = idx[key]
         if not (a.out / name).exists():
-            url = e["thumb"].replace("/400px-", "/1920px-") if e["w"] > 1920 else e["url"]
+            # Commons serves fixed thumbnail widths; 1920 is one of them. Small originals come as they are.
+            url = re.sub(r"/(lossy-page1-)?\d+px-", r"/\g<1>1920px-", e["thumb"]) if e["w"] > 1920 else e["url"]
             (a.out / name).write_bytes(get(url.split("?")[0]))
-            time.sleep(2)
+            time.sleep(5)
         cred[name] = {k: e[k] for k in ("title", "license", "page")}
         cf.write_text(json.dumps(cred, indent=1, ensure_ascii=False), encoding="utf-8")
         print(name, e["title"], flush=True)

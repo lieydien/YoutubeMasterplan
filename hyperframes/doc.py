@@ -121,6 +121,8 @@ def card(vis, chapter, images: Path) -> Image.Image:
         if p.exists():
             return photo(p, vis[2], chapter)
         vis, kind = ("line", vis[2]), "line"
+    if kind == "full" and not (images / vis[1]).exists():
+        vis, kind = ("line", vis[2]), "line"
     if kind == "full":
         return full(images / vis[1], vis[2], chapter, *(vis[3] if len(vis) > 3 else (0.5, 0.5, 1.0)),
                     vis[4] if len(vis) > 4 else None)
