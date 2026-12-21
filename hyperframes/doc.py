@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import io
 import json
 import subprocess
 import sys
@@ -207,6 +208,11 @@ def full(path: Path, caption: str, chapter, fx=0.5, fy=0.5, zoom=1.0, big=None) 
 # ---------------------------------------------------------------- video
 def segment(png: Path, out: Path, dur: float, fade: bool, move: int = 0):
     n = max(int(round(dur * FPS)), 1)
+    if out.exists() and out.stat().st_mtime > png.stat().st_mtime:  # resume: keep finished, complete clips
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                            "stream=nb_read_packets", "-of", "csv=p=0", str(out)], capture_output=True, text=True)
+        if r.stdout.strip() == str(n):
+            return
     z, x = [(f"1+0.05*on/{n}", "iw/2-(iw/zoom/2)"), (f"1.08-0.07*on/{n}", "iw/2-(iw/zoom/2)"),
             ("1.08", f"(iw-iw/zoom)*on/{n}"), ("1.08", f"(iw-iw/zoom)*(1-on/{n})")][move]
     vf = (f"scale=3840:-1,zoompan=z='{z}':x='{x}':y='ih/2-(ih/zoom/2)'"
@@ -276,7 +282,11 @@ def main():
         snapped.append((v, ch, (round(t * FPS) - f0) / FPS))
     shots = snapped
     for i, (v, ch, _) in enumerate(shots):
-        card(v, ch, a.images).save(cards / f"{i:03d}.png")
+        buf = io.BytesIO()
+        card(v, ch, a.images).save(buf, "PNG")
+        f = cards / f"{i:03d}.png"
+        if not f.exists() or f.read_bytes() != buf.getvalue():  # unchanged cards keep their date, so clips resume
+            f.write_bytes(buf.getvalue())
     pics = sum(d for v, _, d in shots if v[0] in ("image", "full"))
     print(f"{len(beats)} beats, {len(shots)} shots, {total / 60:.1f} min, pictures {pics / total:.0%} of the time")
     if a.cards_only:
@@ -331,7 +341,8 @@ def main():
             shorts.append({"n": b["chapter"][0], "name": b["chapter"][1], "start": starts[i],
                            "end": starts[j] if j < len(beats) else total})
     chap.append(f"{int(starts[len(beats) - len(spec.OUTRO)]) // 60:02d}:"
-                f"{int(starts[len(beats) - len(spec.OUTRO)]) % 60:02d} Which one didn't you believe?")
+                f"{int(starts[len(beats) - len(spec.OUTRO)]) % 60:02d} "
+                + getattr(spec, "OUTRO_CHAPTER", "Which one didn't you believe?"))
     (out / "chapters.txt").write_text("\n".join(chap) + "\n", encoding="utf-8")
     (out / "shorts.json").write_text(json.dumps(shorts, indent=1), encoding="utf-8")
     print(final, f"{total / 60:.1f} min")

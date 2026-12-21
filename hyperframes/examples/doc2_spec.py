@@ -13,6 +13,7 @@ import doc2_text as T  # noqa: E402
 TITLE = "15 Historical Coincidences So Strange They Sound Made Up"
 VOICE = "en-US-AndrewNeural"
 RATE = "-4%"
+OUTRO_CHAPTER = "Which one was more than a coincidence?"
 
 
 def F(file, caption="", fx=0.5, fy=0.5, zoom=1.0, big=None):
