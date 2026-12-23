@@ -106,13 +106,17 @@ def block(draw, lines, fnt, cx, cy, fill, spacing=1.18, anchor="center"):
     return top, top + lh * len(lines)
 
 
+TAG_PREFIX = "No."  # spec may set CHAPTER_TAG = "Chapter" for single-story videos
+
+
 def chapter_tag(draw, chapter):
     if not chapter:
         return
     n, name = chapter
     f = font(SANS, 34)
-    draw.text((80, 70), f"No. {n}", font=f, fill=GOLD, anchor="lm")
-    draw.text((80 + draw.textlength(f"No. {n}", font=f) + 22, 70), name.upper(), font=f, fill=DIM, anchor="lm")
+    tag = f"{TAG_PREFIX} {n}"
+    draw.text((80, 70), tag, font=f, fill=GOLD, anchor="lm")
+    draw.text((80 + draw.textlength(tag, font=f) + 22, 70), name.upper(), font=f, fill=DIM, anchor="lm")
 
 
 def card(vis, chapter, images: Path) -> Image.Image:
@@ -248,6 +252,8 @@ def main():
     ap.add_argument("--cards-only", action="store_true", help="draw the PNG cards and stop (for review)")
     a = ap.parse_args()
     spec = load_spec(a.spec)
+    global TAG_PREFIX
+    TAG_PREFIX = getattr(spec, "CHAPTER_TAG", "No.")
     beats = flatten(spec)
     out, cards = a.out, a.out / "cards"
     cards.mkdir(parents=True, exist_ok=True)
