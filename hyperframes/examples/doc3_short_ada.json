@@ -1,0 +1,23 @@
+{"voice": "en-US-AndrewNeural", "rate": "+6%", "gap": 0.22,
+ "lines": [
+  {"text": "In 1921, these five people were left on a frozen island in the Arctic. Two years later, only one of them came back. Which one?",
+   "big": "WHO SURVIVED?", "big_y": 1650, "nocap": true,
+   "shots": [{"img": "team_numbers.jpg", "from": [540, 960, 1080], "to": [540, 960, 1000]}]},
+  {"text": "Four were young explorers, picked for the job. One was a seamstress, so afraid of polar bears she almost didn't go.",
+   "shots": [{"img": "three_hunt.jpg", "from": [960, 604, 680], "to": [1100, 604, 600]},
+             {"img": "polar.jpg", "from": [960, 720, 800], "to": [960, 760, 650]}]},
+  {"text": "The food ran out. Three of the men walked out across the sea ice to get help. They were never seen again.",
+   "shots": [{"img": "three_hunt.jpg", "from": [700, 604, 600], "to": [800, 604, 680]},
+             {"img": "ice_sea.jpg", "from": [1200, 640, 720], "to": [1100, 640, 600]}]},
+  {"text": "The last man died of scurvy in his sleeping bag.",
+   "shots": [{"img": "knight_tusk.jpg", "from": [460, 800, 900], "to": [480, 700, 700]}]},
+  {"text": "The one left alive was number four. Ada Blackjack, the seamstress.", "big": "NUMBER 4",
+   "shots": [{"img": "team_numbers.jpg", "from": [540, 960, 1080], "to": [520, 1120, 640]},
+             {"img": "ada_bennett.jpg", "from": [750, 900, 1000], "to": [740, 700, 800]}]},
+  {"text": "Alone, she taught herself to shoot, trapped foxes, and watched for a ship for two months.",
+   "shots": [{"img": "fox.jpg", "from": [420, 712, 800], "to": [400, 712, 700]},
+             {"img": "ada_blubber.jpg", "from": [471, 782, 870], "to": [471, 800, 700]}]},
+  {"text": "How she survived, and what happened to her after, is in the full story. It's linked below.", "big": "FULL STORY",
+   "shots": [{"img": "ada_vic.jpg", "from": [545, 900, 1000], "to": [520, 700, 800]},
+             {"img": "wrangel_sat.jpg", "from": [465, 282, 316], "to": [465, 282, 280]}]}
+ ]}
